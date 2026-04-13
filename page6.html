@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>معلوماتي</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700&display=swap" rel="stylesheet">
+    <!-- CSS -->
+    <link rel="stylesheet" href="style7.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+
+    <!-- 🔝 Navbar -->
+    <header class="navbar">
+
+        <!-- 🔙 زر الرجوع -->
+        <div class="nav-back" onclick="goHome()">
+    <i class="fa-solid fa-arrow-left"></i>
+</div>
+
+        <!-- 📝 العنوان -->
+        <div class="nav-title">
+            معلوماتي  
+        </div>
+
+        <!-- 🎮 أيقونة الألعاب -->
+        <div class="nav-right">
+            <i class="fa-solid fa-user"></i>
+        </div>
+
+    </header>
+
+
+
+<div class="id-card">
+
+    <!-- 📸 الصورة -->
+    <div class="id-image">
+        <img src="https://iili.io/BXj0Jj9.md.png" alt="">
+
+        <!-- 🎂 تاريخ الميلاد -->
+        <div class="birth-box">
+            تاريخ الميلاد:  1/10/2009
+        </div>
+    </div>
+
+    <!-- 📄 المحتوى -->
+    <div class="id-content">
+
+        <!-- 👤 الاسم -->
+        <h2 class="full-name">سلمي حسام البرعي </h2>
+
+        <!-- 📦 البيانات -->
+        <div class="details-box">
+
+            <p><span>اسم الأب:</span> حسام  </p>
+            <p><span>اسم الأم:</span>  فاديه </p>
+            <p><span>اسم الأخت:</span> حبيبة</p>
+
+            <p><span>السن:</span> 17 سنة</p>
+            <p><span>سنة الميلاد:</span> 2009</p>
+
+            <p><span>المحافظة:</span> الشرقية</p>
+            <p><span>المركز:</span>  ديرب نجم</p>
+            <p><span>البلد:</span> جميزة بني عمرو</p>
+
+            <p><span> الهاتف:</span> 01055257681</p>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+
+
+<!-- 🔝 العنوان -->
+<div class="likes-title">
+    الحاجات اللي بتحبها ❤️
+</div>
+
+<!-- 📦 الصندوق الكبير -->
+<div class="likes-box">
+
+    <div class="likes-container">
+
+        <div class="like-card">
+            <img src="https://i.supaimg.com/965e0c3e-50d9-4ba0-97dc-487d00fde583/dd493070-3a6d-4f69-a38a-150f8b1fa0f6.jpg">
+            <p>أڪلك المفضل</p>
+        </div>
+
+        <div class="like-card">
+            <img src="https://i.supaimg.com/965e0c3e-50d9-4ba0-97dc-487d00fde583/c55a17d7-a566-4560-928b-2703b15ad6a5.jpg">
+            <p>مشروبك المفضل</p>
+        </div>
+
+        <div class="like-card">
+            <img src="https://i.supaimg.com/965e0c3e-50d9-4ba0-97dc-487d00fde583/4119b76a-0cd9-4f5f-b82f-98a2777a37dd.jpg">
+            <p>ورد</p>
+        </div>
+
+        <div class="like-card">
+            <img src="https://i.supaimg.com/965e0c3e-50d9-4ba0-97dc-487d00fde583/1ca7230c-9f66-4b08-a8d4-104959cc76be.jpg">
+            <p>السماء</p>
+        </div>
+
+        <div class="like-card">
+            <img src="https://i.supaimg.com/965e0c3e-50d9-4ba0-97dc-487d00fde583/dc199ffa-3c28-4255-ab75-6757c5111b56.jpg">
+            <p>فرشات </p>
+        </div>
+ <div class="like-card">
+            <img src="https://i.supaimg.com/965e0c3e-50d9-4ba0-97dc-487d00fde583/95fc86f6-2a36-4924-9a08-7b249264a21d.jpg">
+            <p>حيوانك المفضل</p>
+        </div>
+         <div class="like-card">
+     <img src="https://i.supaimg.com/965e0c3e-50d9-4ba0-97dc-487d00fde583/ee9a8183-df4e-4e16-aeb4-ae0603229f67.jpg">
+     <p>ڪتبك المفضله</p>
+ </div>
+  <div class="like-card">
+     <img src="https://i.supaimg.com/965e0c3e-50d9-4ba0-97dc-487d00fde583/54545011-0fc2-4a47-b3dd-ff4ddf673c3d.jpg">
+     <p>تركيا </p>
+ </div>
+
+
+    </div>
+
+</div>
+
+
+
+<!-- 🔘 الزر -->
+<button class="open-msg-btn" id="openMsgBtn">
+    اضغط لعرض الرسالة
+</button>
+
+<!-- 📦 صندوق الرسالة -->
+<div class="msg-box" id="msgBox">
+
+    <!-- 📄 النص -->
+    <div class="msg-text" id="msgText">
+        هنا هتظهر الرسالة تدريجيًا...
+    </div>
+
+    <!-- 📋 زر النسخ -->
+    <button class="copy-btn" id="copyBtn">
+        <i class="fa-solid fa-copy"></i>
+    </button>
+
+</div>
+
+
+
+
+
+
+   <!-- 🎵 Music Bar -->
+<div class="music-bar">
+    
+    <div class="music-info">
+        <img src="https://i.supaimg.com/965e0c3e-50d9-4ba0-97dc-487d00fde583/d125443d-fb94-4b8a-bd76-fd4057b31a55.jpg" id="musicImg">
+        <div>
+            <p>أحـبـك</p>
+        </div>
+    </div>
+
+    <button id="musicBtn">
+        <i class="fa-solid fa-play"></i>
+    </button>
+
+    <audio id="music" src="5.mp3"></audio>
+
+</div>
+
+
+    <script>
+function goHome() {
+    window.location.href = "page.html"; // 👈 اسم صفحتك الرئيسية
+}
+
+
+music = document.getElementById("music");
+const musicBtn = document.getElementById("musicBtn");
+const musicImg = document.getElementById("musicImg");
+
+// ▶️ تشغيل / إيقاف
+musicBtn.addEventListener("click", () => {
+    if (music.paused) {
+        music.play();
+        musicBtn.innerHTML = '<i class="fa-solid fa-pause"></i>';
+        musicImg.style.animationPlayState = "running";
+    } else {
+        music.pause();
+        musicBtn.innerHTML = '<i class="fa-solid fa-play"></i>';
+        musicImg.style.animationPlayState = "paused";
+    }
+});
+
+// 🔁 إعادة تلقائي لما يخلص
+music.addEventListener("ended", () => {
+    music.currentTime = 0;
+    music.play();
+});
+
+const openBtn = document.getElementById("openMsgBtn");
+const msgBox = document.getElementById("msgBox");
+const msgText = document.getElementById("msgText");
+const copyBtn = document.getElementById("copyBtn");
+
+const message = "أنا مش عارف أبدأ منين ولا أقول إيه بالظبط بس يمكن الرسالة دي عمرها ما هتوصلك ويمكن ده أحسن  عشان أنا طول عمري بخاف أوصل وأخسرك حتى من غير ما تكوني معايا بقالي 4 سنين شايلك جوا قلبي 4 سنين وأنا كل يوم بقول لنفسي بكرة هتكلم وبكرة ده عمره ما جه كنت دايمًا شايفك بعيدة مش عشان المسافة لا عشان إحساسي إني مش كفاية ليكي أنا اللي بحبك أنا اللي بتوجع كل يوم من غير ما حد يحس أنا اللي بفتكر تفاصيلك الصغيرة وكأنها حياتي كلها ضحكتك سكوتك حتى طريقتك وإنتي مش بتتكلمي أنا فاهمها أو يمكن بحاول أقنع نفسي إني فاهمها وجعي مش بس إني بحبك لوحدي وجعي إني مش قادر أقولك ومش قادر أنساكي. عايش في نص طريق لا عارف أوصلك ولا عارف أرجع من غيرك عارفة أصعب إحساس إيه إنك تبقي كل حاجة بالنسبالي وأنا ولا حاجة في حياتك كنت بتمنى مرة واحدة بس تبصيلي بنفس الإحساس مرة واحدة تحسي إني موجود بس إنتي ساكتة  وأنا ساكت وبين السكوتين ضاع كل حاجة أنا مش زعلان منك يمكن زعلان من نفسي أكتر، عشان اخترت أحبك من غير ما يكون ليا حق أحبك أصلاً اخترت أعيش على أمل ملوش ملامح وأستنى حاجة يمكن عمرها ما هتحصل بس رغم كل ده أنا مش قادر أكرهك ولا حتى أبعد لحد دلوقتي بدعيلك كل يوم من غير ما تعرفي بدعي إنك تبقي سعيدة حتى لو السعادة دي مش معايا يمكن في يوم الرسالة دي تتكتب بجد أو تتقال أو يمكن تفضل جوايا لحد ما أمشي بس الحقيقة الوحيدة اللي مش هتتغير إني حبيتك بصدق وبهدوء وبوجع محدش شافه غيري";
+
+// ✨ فتح الصندوق + كتابة تدريجية
+openBtn.addEventListener("click", () => {
+
+    msgBox.classList.add("show");
+
+    msgText.innerHTML = "";
+    let i = 0;
+
+    let interval = setInterval(() => {
+        msgText.innerHTML += message[i];
+        i++;
+
+        if (i >= message.length) {
+            clearInterval(interval);
+        }
+    }, 40);
+});
+// 📋 نسخ بدون أي إشعارات
+copyBtn.addEventListener("click", () => {
+    navigator.clipboard.writeText(msgText.innerText);
+});
+</script>
+</body>
+</html>

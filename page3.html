@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>العابي</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700&display=swap" rel="stylesheet">
+    <!-- CSS -->
+    <link rel="stylesheet" href="style4.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+
+    <!-- 🔝 Navbar -->
+    <header class="navbar">
+
+        <!-- 🔙 زر الرجوع -->
+        <div class="nav-back" onclick="goHome()">
+    <i class="fa-solid fa-arrow-left"></i>
+</div>
+
+        <!-- 📝 العنوان -->
+        <div class="nav-title">
+            العابي 
+        </div>
+
+        <!-- 🎮 أيقونة الألعاب -->
+        <div class="nav-right">
+            <i class="fa-solid fa-gamepad"></i>
+        </div>
+
+    </header>
+
+
+
+
+<!-- 🔥 Score Bar -->
+<div class="score-bar">
+    <div class="score-text">
+        <span>O 0</span>- <span>X 0</span>
+    </div>
+
+    <div class="reset-score">
+        <i class="fa-solid fa-rotate"></i>
+    </div>
+</div>
+
+<!-- 🎮 GAME -->
+<div class="xo-container">
+
+    <div class="board">
+
+        <!-- الصف 1 -->
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell"></div>
+
+        <!-- الصف 2 -->
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell"></div>
+
+        <!-- الصف 3 -->
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell"></div>
+
+    </div>
+
+</div>
+
+
+
+   <!-- 🎵 Music Bar -->
+<div class="music-bar">
+    
+    <div class="music-info">
+        <img src="https://i.supaimg.com/965e0c3e-50d9-4ba0-97dc-487d00fde583/d125443d-fb94-4b8a-bd76-fd4057b31a55.jpg" id="musicImg">
+        <div>
+            <p>أحـبـك</p>
+        </div>
+    </div>
+
+    <button id="musicBtn">
+        <i class="fa-solid fa-play"></i>
+    </button>
+
+    <audio id="music" src="4.mp3"></audio>
+
+</div>
+
+
+
+
+
+
+
+    <script>
+function goHome() {
+    window.location.href = "page.html"; // 👈 اسم صفحتك الرئيسية
+}
+
+/* =========================
+   🎮 ELEMENTS
+========================= */
+const cells = document.querySelectorAll(".cell");
+const scoreText = document.querySelector(".score-text");
+const resetBtn = document.querySelector(".reset-score");
+
+/* =========================
+   🎯 STATES
+========================= */
+let board = ["", "", "", "", "", "", "", "", ""];
+let currentPlayer = "O";
+let gameActive = true;
+
+/* =========================
+   💾 SCORE
+========================= */
+let score = JSON.parse(localStorage.getItem("score")) || {
+    o: 0,
+    x: 0
+};
+
+function updateScore() {
+    scoreText.innerHTML = `<span>O ${score.o}</span> - <span>X ${score.x}</span>`;
+    localStorage.setItem("score", JSON.stringify(score));
+}
+
+updateScore();
+
+/* =========================
+   🏆 الفوز
+========================= */
+const winPatterns = [
+    [0,1,2],[3,4,5],[6,7,8],
+    [0,3,6],[1,4,7],[2,5,8],
+    [0,4,8],[2,4,6]
+];
+
+function checkWinner(player) {
+    return winPatterns.some(pattern =>
+        pattern.every(i => board[i] === player)
+    );
+}
+
+/* =========================
+   🤝 تعادل
+========================= */
+function isDraw() {
+    return board.every(cell => cell !== "");
+}
+
+/* =========================
+   🔴 SVG O
+========================= */
+function drawO(cell) {
+    cell.innerHTML = `
+    <svg viewBox="0 0 100 100" class="o-svg">
+        <circle cx="50" cy="50" r="30"
+            fill="none"
+            stroke="#ff4d6d"
+            stroke-width="8"
+            stroke-linecap="round"
+            stroke-dasharray="190"
+            stroke-dashoffset="190">
+        </circle>
+    </svg>
+    `;
+}
+
+/* =========================
+   🔵 SVG X
+========================= */
+function drawX(cell) {
+    cell.innerHTML = `
+    <svg viewBox="0 0 100 100" class="x-svg">
+        <line x1="30" y1="30" x2="70" y2="70"
+            stroke="#4dabf7"
+            stroke-width="8"
+            stroke-linecap="round"
+            stroke-dasharray="60"
+            stroke-dashoffset="60">
+        </line>
+        <line x1="70" y1="30" x2="30" y2="70"
+            stroke="#4dabf7"
+            stroke-width="8"
+            stroke-linecap="round"
+            stroke-dasharray="60"
+            stroke-dashoffset="60">
+        </line>
+    </svg>
+    `;
+}
+
+/* =========================
+   🧠 AI ذكي (صعب)
+========================= */
+function aiMove() {
+
+    if (!gameActive) return;
+
+    // 1️⃣ لو يقدر يكسب
+    for (let pattern of winPatterns) {
+        let [a,b,c] = pattern;
+        let values = [board[a], board[b], board[c]];
+
+        if (values.filter(v => v === "X").length === 2 &&
+            values.includes("")) {
+            let move = pattern[values.indexOf("")];
+            playX(move);
+            return;
+        }
+    }
+
+    // 2️⃣ يمنعك تكسب
+    for (let pattern of winPatterns) {
+        let [a,b,c] = pattern;
+        let values = [board[a], board[b], board[c]];
+
+        if (values.filter(v => v === "O").length === 2 &&
+            values.includes("")) {
+            let move = pattern[values.indexOf("")];
+            playX(move);
+            return;
+        }
+    }
+
+    // 3️⃣ ياخد النص
+    if (board[4] === "") {
+        playX(4);
+        return;
+    }
+
+    // 4️⃣ ياخد ركن
+    const corners = [0,2,6,8].filter(i => board[i] === "");
+    if (corners.length > 0) {
+        playX(corners[Math.floor(Math.random()*corners.length)]);
+        return;
+    }
+
+    // 5️⃣ أي مكان فاضي
+    const empty = board.map((v,i)=>v===""?i:null).filter(v=>v!==null);
+    if (empty.length > 0) {
+        playX(empty[Math.floor(Math.random()*empty.length)]);
+    }
+}
+
+/* =========================
+   🎬 تنفيذ حركة X
+========================= */
+function playX(index) {
+
+    board[index] = "X";
+    drawX(cells[index]);
+
+    if (checkWinner("X")) {
+        score.x++;
+        updateScore();
+        gameActive = false;
+        setTimeout(resetGame, 1000);
+        return;
+    }
+
+    if (isDraw()) {
+        gameActive = false;
+        setTimeout(resetGame, 1000);
+        return;
+    }
+
+    currentPlayer = "O";
+}
+
+/* =========================
+   🎮 اللعب
+========================= */
+cells.forEach((cell, index) => {
+
+    cell.addEventListener("click", () => {
+
+        if (!gameActive) return;
+        if (board[index] !== "") return;
+
+        if (currentPlayer !== "O") return;
+
+        board[index] = "O";
+        drawO(cell);
+
+        if (checkWinner("O")) {
+            score.o++;
+            updateScore();
+            gameActive = false;
+            setTimeout(resetGame, 1000);
+            return;
+        }
+
+        if (isDraw()) {
+            gameActive = false;
+            setTimeout(resetGame, 1000);
+            return;
+        }
+
+        currentPlayer = "X";
+
+        setTimeout(aiMove, 400);
+    });
+
+});
+
+/* =========================
+   🔄 إعادة اللعبة
+========================= */
+function resetGame() {
+    board = ["", "", "", "", "", "", "", "", ""];
+    gameActive = true;
+    currentPlayer = "O";
+
+    cells.forEach(cell => {
+        cell.innerHTML = "";
+    });
+}
+
+/* =========================
+   🔄 Reset Score
+========================= */
+resetBtn.addEventListener("click", () => {
+    score = { o: 0, x: 0 };
+    updateScore();
+});
+
+
+
+
+
+
+
+ music = document.getElementById("music");
+const musicBtn = document.getElementById("musicBtn");
+const musicImg = document.getElementById("musicImg");
+
+// ▶️ تشغيل / إيقاف
+musicBtn.addEventListener("click", () => {
+    if (music.paused) {
+        music.play();
+        musicBtn.innerHTML = '<i class="fa-solid fa-pause"></i>';
+        musicImg.style.animationPlayState = "running";
+    } else {
+        music.pause();
+        musicBtn.innerHTML = '<i class="fa-solid fa-play"></i>';
+        musicImg.style.animationPlayState = "paused";
+    }
+});
+
+// 🔁 إعادة تلقائي لما يخلص
+music.addEventListener("ended", () => {
+    music.currentTime = 0;
+    music.play();
+});
+</script>
+</body>
+</html>

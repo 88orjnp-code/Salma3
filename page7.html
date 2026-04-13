@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حسباتي</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700&display=swap" rel="stylesheet">
+    <!-- CSS -->
+    <link rel="stylesheet" href="style8.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+
+    <!-- 🔝 Navbar -->
+    <header class="navbar">
+
+        <!-- 🔙 زر الرجوع -->
+        <div class="nav-back" onclick="goHome()">
+    <i class="fa-solid fa-arrow-left"></i>
+</div>
+
+        <!-- 📝 العنوان -->
+        <div class="nav-title">
+            حسباتي 
+        </div>
+
+        <!-- 🎮 أيقونة الألعاب -->
+        <div class="nav-right">
+           <i class="fa-solid fa-globe"></i>
+        </div>
+    </header>
+
+
+
+
+<div class="social-box">
+
+    <div class="social-container">
+
+        <!-- واتساب -->
+        <a href="https://wa.me/+201055257681" target="_blank" class="social-card whatsapp">
+            <i class="fa-brands fa-whatsapp"></i>
+            <p>واتساب</p>
+        </a>
+
+        <!-- تيليجرام -->
+        <a href="https://t.me/+201055257681" target="_blank" class="social-card telegram">
+            <i class="fa-brands fa-telegram"></i>
+            <p>تلجرام</p>
+        </a>
+
+        
+        <!-- فيسبوك -->
+        <a href="https://www.facebook.com/share/1LQQ9VozqH/" target="_blank" class="social-card facebook">
+            <i class="fa-brands fa-facebook-f"></i>
+            <p>فيسبوك</p>
+        </a>
+
+        <!-- انستجرام -->
+        <a href="https://www.instagram.com/its_salmooz00?igsh=bDJkM3g4b2RwYTE4" target="_blank" class="social-card instagram">
+            <i class="fa-brands fa-instagram"></i>
+            <p>انستجرام</p>
+        </a>
+
+    </div>
+
+</div>
+
+
+
+
+<!-- 🔝 العنوان -->
+<div class="msg-title">
+    لو عايزه تعرفي انا مين لينك الصراحة بتاعي اهوو
+</div>
+
+<!-- 📦 صندوق الرسالة -->
+<div class="custom-msg-box">
+
+    <div class="custom-msg-text" id="customMsg">
+        https://twet.link/loveherat
+    </div>
+
+    <button class="custom-copy-btn" id="customCopy">
+        <i class="fa-solid fa-copy"></i>
+    </button>
+
+</div>
+
+
+    <script>
+function goHome() {
+    window.location.href = "page.html"; // 👈 اسم صفحتك الرئيسية
+}
+
+ 
+ 
+ const customCopy = document.getElementById("customCopy");
+const customMsg = document.getElementById("customMsg");
+
+customCopy.addEventListener("click", () => {
+    navigator.clipboard.writeText(customMsg.innerText);
+});
+ 
+</script>
+</body>
+</html>

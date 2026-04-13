@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>قـرآني</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700&display=swap" rel="stylesheet">
+    <!-- CSS -->
+    <link rel="stylesheet" href="style6.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+
+    <!-- 🔝 Navbar -->
+    <header class="navbar">
+
+        <!-- 🔙 زر الرجوع -->
+        <div class="nav-back" onclick="goHome()">
+    <i class="fa-solid fa-arrow-left"></i>
+</div>
+
+        <!-- 📝 العنوان -->
+        <div class="nav-title">
+            قرآن الڪريم 
+        </div>
+
+        <!-- 🎮 أيقونة الألعاب -->
+        <div class="nav-right">
+            <i class="fa-solid fa-book-quran"></i>
+        </div>
+
+    </header>
+
+
+
+ <div class="quran-container">
+
+    <!-- 📦 1 -->
+    <div class="quran-card">
+        <img src="https://iili.io/BWU2ON9.md.jpg">
+        <h3>سورة الإخلاص</h3>
+
+        <div class="audio-box">
+            <button class="play-btn"><i class="fa-solid fa-play"></i></button>
+            <audio src="6.mp3"></audio>
+        </div>
+    </div>
+
+    <!-- 📦 2 -->
+    <div class="quran-card">
+        <img src=https://iili.io/BWUDBOG.md.jpg"">
+        <h3>سورة الفلق</h3>
+
+        <div class="audio-box">
+            <button class="play-btn"><i class="fa-solid fa-play"></i></button>
+            <audio src="7.mp3"></audio>
+        </div>
+    </div>
+
+    <!-- 📦 3 -->
+    <div class="quran-card">
+        <img src="https://iili.io/BWp3gWX.md.jpg">
+        <h3>سورة الناس</h3>
+
+        <div class="audio-box">
+            <button class="play-btn"><i class="fa-solid fa-play"></i></button>
+            <audio src="8.mp3"></audio>
+        </div>
+    </div>
+
+</div>
+
+
+
+
+
+<div class="tasbeeh-box">
+
+    <h3>📿 سبحــة إلـڪـترونية</h3>
+
+    <!-- 🔢 العداد -->
+    <div class="counter-display">
+        <span id="count">0</span>
+    </div>
+
+    <!-- 🔘 الأزرار -->
+    <div class="tasbeeh-controls">
+
+        <button id="increase">
+            <i class="fa-solid fa-plus"></i>
+        </button>
+
+        <button id="reset">
+            <i class="fa-solid fa-rotate-right"></i>
+        </button>
+
+    </div>
+
+</div>
+
+    <script>
+function goHome() {
+    window.location.href = "page.html"; // 👈 اسم صفحتك الرئيسية
+}
+
+
+
+const buttons = document.querySelectorAll(".play-btn");
+
+buttons.forEach(btn => {
+
+    btn.addEventListener("click", () => {
+
+        const card = btn.closest(".quran-card");
+        const audio = card.querySelector("audio");
+
+        // ⛔ وقف كل الصوت
+        document.querySelectorAll("audio").forEach(a => {
+            if (a !== audio) {
+                a.pause();
+                a.currentTime = 0;
+                a.closest(".quran-card").querySelector(".play-btn").innerHTML =
+                    '<i class="fa-solid fa-play"></i>';
+            }
+        });
+
+        // ▶️ تشغيل / إيقاف
+        if (audio.paused) {
+            audio.play();
+            btn.innerHTML = '<i class="fa-solid fa-pause"></i>';
+        } else {
+            audio.pause();
+            btn.innerHTML = '<i class="fa-solid fa-play"></i>';
+        }
+
+    });
+
+});
+
+const countEl = document.getElementById("count");
+const increaseBtn = document.getElementById("increase");
+const resetBtn = document.getElementById("reset");
+
+// 📦 تحميل من التخزين
+let count = localStorage.getItem("tasbeehCount");
+
+if (count === null) {
+    count = 0;
+} else {
+    count = parseInt(count);
+}
+
+countEl.innerText = count;
+
+// ➕ زيادة
+increaseBtn.addEventListener("click", () => {
+    count++;
+    countEl.innerText = count;
+
+    localStorage.setItem("tasbeehCount", count);
+});
+
+// 🔄 إعادة
+resetBtn.addEventListener("click", () => {
+    count = 0;
+    countEl.innerText = count;
+
+    localStorage.setItem("tasbeehCount", count);
+});
+</script>
+</body>
+</html>

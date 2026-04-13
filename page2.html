@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>رسائل ليكي</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style3.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+    <header class="navbar">
+<div class="nav-left">
+    <a href="page.html" class="back-btn">
+        <i class="fa-solid fa-arrow-left"></i>
+    </a>
+</div>
+        <div class="nav-title">
+            رسـائل ليـڪـي
+        </div>
+        <div class="nav-left">
+            <i class="fa-solid fa-envelope"></i>
+        </div>
+    </header>
+<div class="messages-wrapper">
+
+    <div class="message-box">
+        <div class="message-text">
+            يـقـولـون : أنـساها....فـقلـتُ مـحالُ وڪيفَ ينسـي القـلـبُ من فيـه مـالُ؟ و هـي في فـؤادي نبضةُ لا تنتـهي و فـي دمـي سـࢪُّ عـلـيهِ يـُقـالُ حـاولتُ أن أمضي بعيداً عن هـواهـا فـعادَ شـوقي ڪلما طـالَ السـؤالُ أخـفي حنـيني عن عيـونِ أحبـتي و فـي الـضلـوعِ من الحـنين اشـتعالُ إن ڪانَ نسـيانُ الأحبـةِ مـمـڪناً فقـلبي عن نسـيانها.....لا يـطالُ
+        </div>
+        <div class="copy-btn"><i class="fa-solid fa-copy"></i></div>
+    </div>
+
+    <div class="message-box">
+        <div class="message-text">
+            ࢪايتڪ في مـنامي فاستيقظ قلبي قبل عيني وعاد الشوق يهمس بأسمك ولم يبقاا في صدري إلا اشتياقك
+        </div>
+        <div class="copy-btn"><i class="fa-solid fa-copy"></i></div>
+    </div>
+
+    <div class="message-box">
+        <div class="message-text">
+            لا أنت بعيدٌ فـأنتظُرِك
+ولا أنت قريبٌ فـألقاك
+ولا أنت لي فـيطمئنّ قلبي
+ولا أنا محرومٌ منك لأنساك
+انت في منتصف كل شيء!!
+        </div>
+        <div class="copy-btn"><i class="fa-solid fa-copy"></i></div>
+    </div>
+
+    <div class="message-box">
+        <div class="message-text">
+            قبل أن تَزهُر الحكاية
+رأيتُكِ حلمًا لا ينامُ بعيني
+فأغمضتُ قلبي كي أنامَ عليكِ
+وأدركتُ أني لو صِلتُ إلى البعيدِ
+لَمِلتُ عن الدربِ… خوفًا إليكِ
+كتمتُ اشتياقي لئلّا أراكِ
+فكلُّ اشتياقٍ يُعيدُ يديكِ
+أحاولُ نسيانَ ما لم يكنْ
+وأهربُ منّي كي لا أُريكِ
+فما كان حبًّا… سوى ارتجافةٍ
+تدلُّ على أني كنتُ فيكِ
+        </div>
+        <div class="copy-btn"><i class="fa-solid fa-copy"></i></div>
+    </div>
+    <div class="message-box">
+        <div class="message-text">
+            لقد رأيتك في منامي ليلة
+فنسيت ماقد كان من أحزاني
+وحسبت نومي في حضورك يقطة
+حتى أفقت على فراق ثاني
+لو كنت أعلم أن الحلم يجمعنا لأغمضت طول الدهر أجفاني
+        </div>
+        <div class="copy-btn"><i class="fa-solid fa-copy"></i></div>
+    </div>
+</div>
+
+
+
+ 
+<div class="music-bar">
+
+    
+    <div class="music-left">
+        <img src="https://i.supaimg.com/965e0c3e-50d9-4ba0-97dc-487d00fde583/d125443d-fb94-4b8a-bd76-fd4057b31a55.jpg" id="musicImg">
+    </div>
+    <div class="music-info">
+        <p> أحـبـك  </p>
+    </div>
+    <button id="musicBtn">
+        <i class="fa-solid fa-play"></i>
+    </button>
+    <audio id="musicAudio" src="3.mp3"></audio>
+
+</div>
+
+<script>
+    
+    
+ document.querySelectorAll(".message-box").forEach((box) => {
+
+    const btn = box.querySelector(".copy-btn");
+    const text = box.querySelector(".message-text");
+
+    btn.addEventListener("click", () => {
+
+        
+        navigator.clipboard.writeText(text.innerText);
+
+        
+        btn.innerHTML = '<i class="fa-solid fa-check"></i>';
+
+        
+        setTimeout(() => {
+            btn.innerHTML = '<i class="fa-solid fa-copy"></i>';
+        }, 1500);
+
+    });
+
+});  
+   
+   
+const music = document.getElementById("musicAudio");
+const musicBtn = document.getElementById("musicBtn");
+const musicImg = document.getElementById("musicImg");
+
+
+musicBtn.addEventListener("click", () => {
+
+    if (music.paused) {
+        music.play();
+        musicBtn.innerHTML = '<i class="fa-solid fa-pause"></i>';
+        musicImg.style.animationPlayState = "running";
+    } else {
+        music.pause();
+        musicBtn.innerHTML = '<i class="fa-solid fa-play"></i>';
+        musicImg.style.animationPlayState = "paused";
+    }
+
+});
+
+music.addEventListener("ended", () => {
+    music.currentTime = 0;
+    music.play();
+});   
+    
+</script>
+</body>
+</html>

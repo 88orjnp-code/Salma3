@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Love</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="style2.css">
+<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+
+<body>
+
+<!-- 🔝 Navbar -->
+<header class="navbar">
+
+    <div class="logo">
+        <i class="fa-solid fa-heart"></i>
+        <span>My Love</span>
+    </div>
+
+   <div class="nav-right">
+    <i class="fa-solid fa-envelope msg-btn big" id="msgBtn"></i>
+    <i class="fa-solid fa-video msg-btn" id="videoBtn"></i>
+    <i class="fa-solid fa-plus msg-btn big" id="groupBtn"></i>
+</div>
+
+</header>
+
+<!-- 📩 Notification -->
+<div class="notification" id="notif"></div>
+
+<!-- 🎬 Video -->
+<div class="video-box" id="videoBox">
+    <video id="videoPlayer" controls>
+        <source src="1.mp4" type="video/mp4">
+    </video>
+</div>
+
+<!-- 📦 GROUP BOX -->
+<div class="group-box" id="groupBox">
+  <a href="page7.html" class="group-btn">
+     <i class="fa-solid fa-globe"></i>
+    </a>
+    <a href="page3.html" class="group-btn">
+        <i class="fa-solid fa-gamepad"></i>
+    </a>
+
+    <a href="page6.html" class="group-btn">
+        <i class="fa-solid fa-user"></i>
+    </a>
+
+    <a href="page4.html" class="group-btn">
+        <i class="fa-solid fa-book"></i>
+    </a>
+
+    <a href="page5.html" class="group-btn">
+        <i class="fa-solid fa-book-quran"></i>
+    </a>
+     <a href="page2.html" class="group-btn">
+        <i class="fa-solid fa-envelope"></i>
+    </a>
+
+</div>
+
+<!-- 🎵 Music -->
+<div class="bottom-music">
+
+    <div class="left">
+        <img src="https://i.supaimg.com/965e0c3e-50d9-4ba0-97dc-487d00fde583/d125443d-fb94-4b8a-bd76-fd4057b31a55.jpg">
+    </div>
+
+    <div class="center">
+        <button id="playPause">
+            <i class="fa-solid fa-play"></i>
+        </button>
+
+        <div class="bar">
+            <div class="fill"></div>
+        </div>
+    </div>
+
+    <audio id="song" src="1.mp3"></audio>
+
+</div>
+
+<!-- ❤️ TIMER -->
+<div class="love-timer-container">
+
+    <div class="love-title">
+        هيفضل يعد طول مانا بحبك
+    </div>
+
+    <div class="love-timer-box">
+
+        <div class="time-card"><i class="fa-solid fa-calendar"></i><span id="years">0</span><p>سنة</p></div>
+        <div class="time-card"><i class="fa-solid fa-calendar-day"></i><span id="months">0</span><p>شهر</p></div>
+        <div class="time-card"><i class="fa-solid fa-sun"></i><span id="days">0</span><p>يوم</p></div>
+        <div class="time-card"><i class="fa-solid fa-clock"></i><span id="hours">0</span><p>ساعة</p></div>
+        <div class="time-card"><i class="fa-solid fa-hourglass-half"></i><span id="minutes">0</span><p>دقيقة</p></div>
+        <div class="time-card seconds"><i class="fa-solid fa-stopwatch"></i><span id="seconds">0</span><p>ثانية</p></div>
+
+    </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script>
+/* =========================
+   ELEMENTS
+========================= */
+const song = document.getElementById("song");
+const playBtn = document.getElementById("playPause");
+const fill = document.querySelector(".fill");
+const img = document.querySelector(".bottom-music img");
+
+const msgBtn = document.getElementById("msgBtn");
+const videoBtn = document.getElementById("videoBtn");
+const groupBtn = document.getElementById("groupBtn");
+
+const notif = document.getElementById("notif");
+const videoBox = document.getElementById("videoBox");
+const video = document.getElementById("videoPlayer");
+
+const groupBox = document.getElementById("groupBox");
+
+/* =========================
+   STATES
+========================= */
+let msgIndex = 0;
+let msgInterval = null;
+
+let isVideoOpen = false;
+let groupOpen = false;
+
+/* =========================
+   FUNCTIONS
+========================= */
+
+function closeGroup() {
+    groupOpen = false;
+    groupBox.classList.remove("show");
+
+    groupBtn.classList.remove("fa-xmark");
+    groupBtn.classList.add("fa-plus");
+}
+
+function stopMessages() {
+    clearInterval(msgInterval);
+    msgInterval = null;
+    msgIndex = 0;
+}
+
+/* =========================
+   MUSIC
+========================= */
+
+window.addEventListener("load", () => {
+    song.play().catch(() => {});
+});
+
+song.addEventListener("ended", () => {
+    song.currentTime = 0;
+    song.play();
+});
+
+song.addEventListener("timeupdate", () => {
+    if (song.duration) {
+        fill.style.width = (song.currentTime / song.duration) * 100 + "%";
+    }
+});
+
+/* =========================
+   PLAY MUSIC
+========================= */
+
+playBtn.addEventListener("click", () => {
+
+    if (isVideoOpen) {
+        video.pause();
+        video.currentTime = 0;
+        videoBox.classList.remove("show");
+        isVideoOpen = false;
+    }
+
+    closeGroup();
+
+    if (song.paused) {
+        song.play();
+        playBtn.innerHTML = '<i class="fa-solid fa-pause"></i>';
+        img.style.animationPlayState = "running";
+    } else {
+        song.pause();
+        playBtn.innerHTML = '<i class="fa-solid fa-play"></i>';
+        img.style.animationPlayState = "paused";
+    }
+});
+
+/* =========================
+   MESSAGES
+========================= */
+
+function showMessage(text) {
+    notif.innerText = text;
+    notif.classList.add("show");
+
+    setTimeout(() => notif.classList.remove("show"), 4000);
+}
+
+msgBtn.addEventListener("click", () => {
+
+    if (isVideoOpen) return;
+
+    closeGroup();
+    stopMessages();
+
+    const messages = [
+        "مـن ࢪحـمة ربنـا عليـنا إنـه دايمـا بيديلك فـرصة تانية عشان تبتدي من جديد",
+        " أنـا مش عـارف لـيـه قـلبي اخـتاࢪك ولا ليه ڪـل مـࢪة بشـوفـك بـحـس إنـك قـريبة مـني أوي وبعيدة أوي فـي نفس الـوقت يمـڪـن عشـان حـاسـس إن فـي حـد تـاني في حيـاتك بس بـرضه بدعيلك مـن قـلـبي إنـك تفضلي بخير دايمًا",
+        "لـمـا بشـوفـك بحـس إن فـي ڪـلام ڪتير نفسـي أقـولـه بس بسڪت يمـڪـن عـشـان مـش وقته أو يمڪـن عـشـان عـاࢪف إن قـلبي مـمـڪـن يتڪسر لـو اتڪلمت بـس عـمري مـا ببطل أدعيلك بالسعادة حتى لـو مـش مڪـتوبـة مـعايـا️",
+        "فـي ڪـل مـࢪة بشـوفـك فـيها قـلبي بيحـاول يقنعني إن فـي أمـل و عقلي بيقولـي اسڪت يمڪن هـي مش ليك و تفضل أنت بين الاتنين تحب في هدوء وتتوجـع في صمت و تدعي لـهـا وڪـأنها ڪـل حاجة ليك وهـي مش حاسة أصلاً "
+    ];
+
+    showMessage(messages[msgIndex]);
+    msgIndex++;
+
+    msgInterval = setInterval(() => {
+
+        if (msgIndex >= messages.length) {
+            stopMessages();
+            return;
+        }
+
+        showMessage(messages[msgIndex]);
+        msgIndex++;
+
+    }, 7000);
+});
+
+/* =========================
+   VIDEO
+========================= */
+
+videoBtn.addEventListener("click", () => {
+
+    closeGroup();
+    stopMessages();
+
+    song.pause();
+    playBtn.innerHTML = '<i class="fa-solid fa-play"></i>';
+    img.style.animationPlayState = "paused";
+
+    isVideoOpen = true;
+
+    videoBox.classList.add("show");
+    video.currentTime = 0;
+    video.play();
+});
+
+video.addEventListener("ended", () => {
+
+    video.pause();
+    video.currentTime = 0;
+
+    videoBox.classList.remove("show");
+
+    isVideoOpen = false;
+});
+
+/* =========================
+   GROUP
+========================= */
+
+groupBtn.addEventListener("click", () => {
+
+    if (isVideoOpen) {
+        video.pause();
+        video.currentTime = 0;
+        videoBox.classList.remove("show");
+        isVideoOpen = false;
+    }
+
+    stopMessages();
+
+    groupOpen = !groupOpen;
+
+    if (groupOpen) {
+        groupBox.classList.add("show");
+
+        groupBtn.classList.remove("fa-plus");
+        groupBtn.classList.add("fa-xmark");
+    } else {
+        closeGroup();
+    }
+});
+
+/* =========================
+   TIMER
+========================= */
+
+const startDate = new Date("2022-03-01T00:00:00");
+
+function updateLoveTimer() {
+
+    const now = new Date();
+
+    let years = now.getFullYear() - startDate.getFullYear();
+    let months = now.getMonth() - startDate.getMonth();
+    let days = now.getDate() - startDate.getDate();
+
+    if (days < 0) {
+        months--;
+        days += new Date(now.getFullYear(), now.getMonth(), 0).getDate();
+    }
+
+    if (months < 0) {
+        years--;
+        months += 12;
+    }
+
+    const diff = now - startDate;
+
+    let hours = Math.floor(diff / (1000 * 60 * 60)) % 24;
+    let minutes = Math.floor(diff / (1000 * 60)) % 60;
+    let seconds = Math.floor(diff / 1000) % 60;
+
+    document.getElementById("years").innerText = years;
+    document.getElementById("months").innerText = months;
+    document.getElementById("days").innerText = days;
+    document.getElementById("hours").innerText = hours;
+    document.getElementById("minutes").innerText = minutes;
+    document.getElementById("seconds").innerText = seconds;
+}
+
+setInterval(updateLoveTimer, 1000);
+updateLoveTimer();
+
+</script>
+
+</body>
+</html>
